@@ -9,7 +9,7 @@
 <style>
 :root{--n:#10030a;--v:#6d1024;--or:#e6c27a;--iv:#fbf3e6;--givre:#9fd0ee}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(120% 70% at 50% 0,#4a0b1e,var(--n) 70%) fixed,var(--n);color:var(--iv);font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+body{background:radial-gradient(circle at 50% 30%,#d81b60 0%,#8e0e47 45%,var(--n) 80%) fixed,var(--n);color:var(--iv);font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden;overflow-y:auto;width:100vw;max-width:100vw}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#d{z-index:0}#p{z-index:11}
 main{position:relative;z-index:1;max-width:520px;margin:auto}
 section{min-height:92svh;padding:60px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;perspective:900px}
@@ -21,15 +21,8 @@ h1,.an,h2{background:linear-gradient(100deg,#a9782f 20%,#fff3cf 40%,#e6c27a 55%,
 @keyframes br{to{background-position:-250% 0}}
 h2{font:400 2.5rem/1.2 Italiana,serif}.an{font:400 6rem/1 Italiana,serif}
 
-/* --- Formes d'arrière-plan sans images, Gaussian blur, couleurs fond --- */
-.bg-forme{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(48px);opacity:.45;mix-blend-mode:screen;animation:derive 14s ease-in-out infinite alternate}
-.blob.a{width:520px;height:520px;background:var(--v);top:-120px;left:-120px;animation-duration:16s}
-.blob.b{width:420px;height:420px;background:#4a0b1e;bottom:-100px;right:-100px;animation-duration:12s;animation-delay:-4s}
-.blob.c{width:300px;height:300px;background:#8b1030;top:40%;left:45%;animation-duration:20s;animation-delay:-8s}
-@keyframes derive{to{transform:translate(60px,-40px) scale(1.15)}}
-
-.rideau-forme{position:absolute;inset:0;background:linear-gradient(180deg,var(--n),#0a0205);mask-image:linear-gradient(180deg,#000 40%,transparent 60%,#000);filter:blur(2px)}
+/* --- Arrière-plan rosé propre (sans formes déformantes) --- */
+body{background:radial-gradient(circle at 50% 0,#4a0b1e,var(--n) 70%) fixed,var(--n);color:var(--iv);font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden;overflow-y:auto}
 
 /* --- Enveloppe / cire (sans image) --- */
 .env{position:relative;width:min(330px,88vw);height:220px;margin-top:80px;border:0;background:none;cursor:pointer;perspective:800px}
@@ -65,6 +58,30 @@ ul{list-style:none;width:100%;display:grid;gap:14px}li.verre{padding:16px;border
 #jeu #passer{background:none;color:var(--iv);text-decoration:underline;font-size:1rem}#y{position:fixed;top:14px;right:14px;z-index:12}
 #barre{height:8px;border-radius:9px;background:var(--or);width:100%}#jeu [hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- Mobile / Android : ajustements "just fits" --- */
+@media(max-width:600px){
+  body{font-size:1.1rem;overflow-x:hidden;overflow-y:auto}
+  main{max-width:100%;width:100%;padding:0 12px}
+  section{min-height:88svh;padding:40px 16px;gap:22px}
+  h1{font-size:clamp(3.2rem,22vw,6rem)}
+  h2{font-size:clamp(1.8rem,10vw,2.5rem)}
+  .an{font-size:clamp(3.5rem,24vw,6rem)}
+  .verre{padding:18px 16px;border-radius:24px}
+  .cd{flex-direction:column;gap:8px}
+  .cd div{width:70%}
+  #page{padding:60px 12px 40px}
+  .papier{max-width:100%;padding:100px 20px 60px;text-align:center;rotate:0}
+  .timbre{width:70px;height:84px;right:12px;top:16px}
+  .cachet{width:70px;height:70px;right:auto;left:12px;top:20px}
+  #jeu{padding:50px 14px 40px}
+  #jeu .verre{max-width:100%}
+  #lt{font-size:4rem}
+  .env{width:min(280px,90vw);height:180px}
+  #rideau .scene{padding:20px 12px}
+  #rideau h1{font-size:clamp(3rem,20vw,5rem)}
+  canvas{width:100vw;height:100vh}
+}
 </style>
 </head>
 <body>
@@ -72,23 +89,6 @@ ul{list-style:none;width:100%;display:grid;gap:14px}li.verre{padding:16px;border
 <audio id="tic-tac"></audio>
 <canvas id="d"></canvas>
 <div class="haze"></div>
-
-<!-- Fond sans images : formes floues Gaussian + SVG -->
-<div id="bg" class="bg-forme" aria-hidden="true">
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-  <div class="blob c"></div>
-  <svg class="rideau-forme" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="none">
-    <defs>
-      <filter id="gblur" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="30" />
-      </filter>
-    </defs>
-    <ellipse cx="200" cy="300" rx="300" ry="200" fill="var(--v)" filter="url(#gblur)" opacity=".5" />
-    <ellipse cx="900" cy="500" rx="350" ry="250" fill="#4a0b1e" filter="url(#gblur)" opacity=".45" />
-    <ellipse cx="600" cy="200" rx="250" ry="180" fill="#8b1030" filter="url(#gblur)" opacity=".4" />
-  </svg>
-</div>
 
 <!-- Rideau d'ouverture -->
 <div id="rideau" aria-hidden="true">
