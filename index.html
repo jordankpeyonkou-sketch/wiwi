@@ -7,88 +7,228 @@
 <title>Pour toi, 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Dancing+Script:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--n:#10030a;--v:#6d1024;--or:#e6c27a;--iv:#fbf3e6;--givre:#9fd0ee}
+:root{
+  --n:#0a0508;
+  --rose:#d81b60;
+  --rose-pale:#ff8fa3;
+  --or:#e6c27a;
+  --iv:#fbf3e6;
+  --or-fonce:#b3163a;
+}
+
+/* ---------- Base ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 50% 30%,#d81b60 0%,#8e0e47 45%,var(--n) 80%) fixed,var(--n);color:var(--iv);font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden;overflow-y:auto;width:100vw;max-width:100vw}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#d{z-index:0}#p{z-index:11}
-main{position:relative;z-index:1;max-width:520px;margin:auto}
-section{min-height:92svh;padding:60px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;perspective:900px}
-section>*{opacity:0;filter:blur(18px);transform:translateY(90px) rotateX(35deg) scale(.85);transition:1.3s cubic-bezier(.2,.9,.2,1)}
-section>.vu{opacity:1;filter:none;transform:none}
+html,body{
+  width:100vw;
+  height:100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:radial-gradient(circle at 50% 20%,#d81b60 0%,#6d0a20 40%,#0a0508 100%) fixed;
+  color:#fbf3e6;
+  font:500 1.25rem/1.6 'Cormorant Garamond',serif;
+  text-align:center;
+}
+
+canvas#d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+
+/* ---------- Contenu ---------- */
+main{position:relative;z-index:1;max-width:520px;margin:auto;padding-bottom:120px}
+section{
+  min-height:85svh;
+  padding:60px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  perspective:1000px;
+}
+section>*{
+  opacity:0;
+  filter:blur(14px);
+  transform:translateY(60px) rotateX(20deg) scale(.9);
+  transition:1.1s cubic-bezier(.22,1,.36,1);
+}
+section>.vu{
+  opacity:1;
+  filter:none;
+  transform:none;
+}
+
+/* ---------- Typographie ---------- */
 h1,.sc{font-family:'Pinyon Script',cursive;font-weight:400}
-h1{font-size:clamp(5rem,28vw,9rem);line-height:1}
-h1,.an,h2{background:linear-gradient(100deg,#a9782f 20%,#fff3cf 40%,#e6c27a 55%,#fff 65%,#a9782f 85%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:br 5s linear infinite;padding:0 8px}
+h1{font-size:clamp(4rem,26vw,9rem);line-height:1}
+h1,.an,h2{
+  background:linear-gradient(100deg,#a9782f 20%,#fff3cf 40%,#e6c27a 55%,#fff 65%,#a9782f 85%) 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:br 5s linear infinite;padding:0 8px;
+}
 @keyframes br{to{background-position:-250% 0}}
-h2{font:400 2.5rem/1.2 Italiana,serif}.an{font:400 6rem/1 Italiana,serif}
+h2{font:400 2.4rem/1.2 Italiana,serif}
+.an{font:400 5.5rem/1 Italiana,serif}
 
-/* --- Arrière-plan rosé propre (sans formes déformantes) --- */
-body{background:radial-gradient(circle at 50% 0,#4a0b1e,var(--n) 70%) fixed,var(--n);color:var(--iv);font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden;overflow-y:auto}
+/* ---------- Rideau ---------- */
+#rideau{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  background:#0a0508;overflow:hidden;color:#fbf3e6;
+}
+#rideau .scene{text-align:center;transform:scale(.95);transition:1s}
+#rideau.ouvert .scene{opacity:0;transform:scale(.8)}
+#rideau h1{font-size:clamp(3.5rem,24vw,8rem)}
+#rideau .cd{display:flex;gap:14px;justify-content:center;margin-top:20px}
+#rideau .cd div{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#d81b60,#6d0a20);display:grid;place-items:center;font:400 1.8rem Italiana,serif;color:#fff;box-shadow:0 0 30px #d81b6088}
+#rideau .cd b{display:block}
+#rideau #m2{margin-top:25px;font:1.6rem 'Cormorant Garamond',serif}
+#rideau button{
+  margin-top:30px;font:600 1.1rem 'Cormorant Garamond',serif;
+  border:1px solid #d81b60;border-radius:40px;padding:14px 34px;
+  background:transparent;color:#fbf3e6;cursor:pointer;
+  box-shadow:0 0 25px #d81b6055;transition:.4s;
+}
+#rideau button:hover{background:#d81b60;color:#0a0508;box-shadow:0 0 45px #d81b60}
 
-/* --- Enveloppe / cire (sans image) --- */
-.env{position:relative;width:min(330px,88vw);height:220px;margin-top:80px;border:0;background:none;cursor:pointer;perspective:800px}
-.fond{background:#4d0a19;border-radius:10px;box-shadow:0 35px 60px #000c}
-.face{background:linear-gradient(160deg,#8d1830,#5d0d1f);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
-.rabat{background:linear-gradient(#a52440,#6d1024);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:.8s;z-index:2}
-.cire{position:absolute;left:calc(50% - 34px);top:102px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe3a6,#c08a37 55%,#7a5018);box-shadow:0 5px 12px #0009,inset 0 0 0 7px #0002;filter:blur(2px);color:#6d1024;font:2rem/68px serif;z-index:3;transition:.5s;animation:bat 1.6s infinite}
-@keyframes bat{15%{scale:1.14}30%{scale:1}}
-.pour{position:absolute;bottom:16px;width:100%;font:2rem 'Pinyon Script';color:var(--or);z-index:1}
-.ouvre .rabat{transform:rotateX(180deg);z-index:0}.ouvre .cire{opacity:0;scale:2}.env.ouvre i.feuille{transform:translateY(-110px)}
+/* ---------- Enveloppe ---------- */
+.env{
+  position:relative;width:min(320px,85vw);height:200px;margin:60px auto 0;
+  cursor:pointer;perspective:900px;
+}
+.fond{background:#4d0a19;border-radius:10px;box-shadow:0 40px 80px #000a}
+.face{
+  background:linear-gradient(160deg,#8d1830,#5d0d1f);
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);border-radius:10px;
+}
+.rabat{
+  background:linear-gradient(#a52440,#6d1024);
+  clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;
+  transition:.9s cubic-bezier(.34,1.56,.64,1);z-index:2;
+}
+.cire{
+  position:absolute;left:calc(50% - 32px);top:98px;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbe3a6,#c08a37 55%,#7a5018);
+  box-shadow:0 6px 14px #0009,inset 0 0 0 6px #0002;color:#6d1024;
+  font:1.8rem/64px serif;z-index:3;transition:.5s;animation:bat 1.8s infinite;
+}
+@keyframes bat{15%{scale:1.12}30%{scale:1}}
+.pour{position:absolute;bottom:14px;width:100%;font:1.8rem 'Pinyon Script';color:#e6c27a;z-index:1}
+.ouvre .rabat{transform:rotateX(180deg);z-index:0}
+.ouvre .cire{opacity:0;scale:1.8}
 
-/* --- Boutons / verre --- */
-.verre{background:linear-gradient(135deg,#ffffff26,#ffffff08);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #fff8,0 20px 50px #0008;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;padding:26px;width:100%}
-.cd{display:flex;gap:12px;justify-content:center}.cd div{width:30%;padding:18px 0;border-radius:200px}.cd b{display:block;font:400 2.8rem Italiana,serif;color:var(--or)}
-ul{list-style:none;width:100%;display:grid;gap:14px}li.verre{padding:16px;border-radius:60px}
-#quizCurtain{font:600 1.1rem 'Cormorant Garamond',serif;border:1px solid #e6c27a;border-radius:30px;padding:11px 22px;background:#10030acc;color:#fff3cf;cursor:pointer;box-shadow:0 4px 20px #0005}#quizCurtain:focus-visible{outline:3px solid #fff3cf;outline-offset:3px}
+/* ---------- Boutons ---------- */
+.verre{
+  background:linear-gradient(135deg,#ffffff26,#ffffff08);
+  border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #fff8,0 20px 50px #0008;
+  backdrop-filter:blur(14px);border-radius:30px;padding:22px;width:100%;
+}
+.cd{display:flex;gap:12px;justify-content:center}
+.cd div{width:30%;padding:18px 0;border-radius:200px}
+.cd b{display:block;font:400 2.6rem Italiana,serif;color:#e6c27a}
+#quizCurtain{
+  font:600 1.1rem 'Cormorant Garamond',serif;
+  border:1px solid #e6c27a;border-radius:34px;padding:12px 26px;
+  background:#0a0508cc;color:#fff3cf;cursor:pointer;
+  box-shadow:0 4px 25px #0005;transition:.3s;
+}
+#quizCurtain:hover{background:#d81b60;color:#fff;border-color:#fff}
 
-/* --- Page lettre / papier (SVG uniquement) --- */
-#page{position:fixed;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;padding:80px 16px 60px;background:#10030ad9;visibility:hidden;opacity:0;transition:.7s}
+/* ---------- Page lettre ---------- */
+#page{
+  position:fixed;inset:0;z-index:40;overflow-y:auto;
+  background:#0a0508ee;visibility:hidden;opacity:0;transition:.8s;
+  padding:70px 16px 60px;
+}
 #page.on{visibility:visible;opacity:1}
-#x{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:12;font:600 1.1rem 'Cormorant Garamond';background:var(--or);color:var(--n);border:0;border-radius:30px;padding:9px 20px;cursor:pointer}
-.papier{position:relative;max-width:520px;margin:auto;padding:150px 28px 70px;text-align:left;color:#3d0d17;font:500 1.35/36px 'Dancing Script',cursive;background:repeating-linear-gradient(transparent 0 35px,#6d102418 35px 36px),linear-gradient(105deg,#fffaf0,#f3e5cc 48%,#fffaf0 52%,#eedcbc);box-shadow:0 30px 60px #000a,8px 8px 0 -2px #e5d2ae,15px 15px 0 -5px #cfb98f;rotate:-.6deg;transform:translateY(80vh) rotateX(40deg);transition:1.4s .2s cubic-bezier(.2,.9,.2,1)}
+#x{
+  position:fixed;top:14px;right:14px;z-index:52;
+  font:600 1rem 'Cormorant Garamond',serif;background:#d81b60;color:#0a0508;
+  border:0;border-radius:34px;padding:10px 22px;cursor:pointer;
+}
+.papier{
+  position:relative;max-width:500px;margin:auto;padding:140px 26px 80px;
+  text-align:left;color:#4a0a17;font:500 1.3rem/2 'Dancing Script',cursive;
+  background:repeating-linear-gradient(transparent 0 34px,#d81b6015 34px 35px),
+           linear-gradient(105deg,#fffaf0,#f3e5cc 48%,#fffaf0 52%,#eedcbc);
+  box-shadow:0 35px 70px #000a,10px 10px 0 -3px #e5d2ae,20px 20px 0 -8px #cfb98f;
+  rotate:-.5deg;transform:translateY(70vh) rotateX(30deg);
+  transition:1.3s .3s cubic-bezier(.2,1,.3,1);
+}
 .on .papier{transform:none}
-.papier p{margin-bottom:36px}.papier .sc{font-size:2.6rem;line-height:1.4;text-align:center}
-.timbre{position:absolute;top:24px;right:22px;width:88px;height:104px;border:7px dotted #fff;background:#fff;rotate:5deg;box-shadow:0 3px 8px #0005;filter:blur(1px)}
-.cachet{position:absolute;top:40px;right:80px;width:92px;height:92px;border:2px double #6d102499;border-radius:50%;display:grid;place-content:center;text-align:center;font:600 .8rem/1.3 'Cormorant Garamond';rotate:-14deg}
+.papier p{margin-bottom:34px}
+.papier .sc{font-size:2.4rem;line-height:1.3;text-align:center;color:#6d0a20}
+.timbre{
+  position:absolute;top:22px;right:20px;width:80px;height:96px;
+  border:6px dotted #fff;background:#fff;rotate:4deg;
+  box-shadow:0 4px 12px #0005;filter:blur(.5px);
+}
+.cachet{
+  position:absolute;top:36px;right:76px;width:84px;height:84px;
+  border:2px double #6d102499;border-radius:50%;display:grid;place-content:center;
+  text-align:center;font:600 .7rem/1.3 'Cormorant Garamond';rotate:-12deg;
+}
 
-/* --- Jeu / quiz --- */
-#jeu{position:fixed;inset:0;z-index:10;overflow-y:auto;padding:70px 18px 50px;background:#10030af2;visibility:hidden;opacity:0;transition:.5s}#jeu.on{visibility:visible;opacity:1}
-#jeu .verre{max-width:460px;margin:auto;display:grid;gap:14px}#lt{font:400 5.5rem/1 Italiana,serif;color:var(--or);text-shadow:0 0 30px #e6c27a}
-#jeu input{display:block;width:100%;margin-top:4px;font:500 1.2rem 'Cormorant Garamond',serif;padding:10px 16px;border-radius:30px;border:1px solid var(--or);background:var(--iv);color:#3d0d17}
-#jeu button,#y{font:600 1.15rem 'Cormorant Garamond',serif;border:0;border-radius:30px;padding:11px 24px;background:var(--or);color:var(--n);cursor:pointer}
-#jeu #passer{background:none;color:var(--iv);text-decoration:underline;font-size:1rem}#y{position:fixed;top:14px;right:14px;z-index:12}
-#barre{height:8px;border-radius:9px;background:var(--or);width:100%}#jeu [hidden]{display:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Quiz ---------- */
+#jeu{
+  position:fixed;inset:0;z-index:40;overflow-y:auto;
+  background:#0a0508f2;visibility:hidden;opacity:0;transition:.6s;
+  padding:60px 16px 50px;
+}
+#jeu.on{visibility:visible;opacity:1}
+#jeu .verre{max-width:440px;margin:auto;display:grid;gap:14px}
+#lt{font:400 5rem/1 Italiana,serif;color:#e6c27a;text-shadow:0 0 35px #e6c27a}
+#jeu input{
+  display:block;width:100%;margin-top:4px;
+  font:500 1.15rem 'Cormorant Garamond',serif;padding:11px 18px;
+  border-radius:34px;border:1px solid #e6c27a;background:#fffaf0;color:#3d0d17;
+}
+#jeu button,#y{
+  font:600 1.1rem 'Cormorant Garamond',serif;border:0;border-radius:34px;
+  padding:12px 26px;background:#d81b60;color:#0a0508;cursor:pointer;
+}
+#jeu #passer{background:none;color:#fbf3e6;text-decoration:underline;font-size:1rem}
+#y{position:fixed;top:14px;right:14px;z-index:52}
+#barre{height:8px;border-radius:9px;background:#e6c27a;width:100%}
+#jeu [hidden]{display:none}
 
-/* --- Mobile / Android : ajustements "just fits" --- */
+/* ---------- Mobile ---------- */
 @media(max-width:600px){
-  body{font-size:1.1rem;overflow-x:hidden;overflow-y:auto}
-  main{max-width:100%;width:100%;padding:0 12px}
-  section{min-height:88svh;padding:40px 16px;gap:22px}
-  h1{font-size:clamp(3.2rem,22vw,6rem)}
-  h2{font-size:clamp(1.8rem,10vw,2.5rem)}
-  .an{font-size:clamp(3.5rem,24vw,6rem)}
-  .verre{padding:18px 16px;border-radius:24px}
-  .cd{flex-direction:column;gap:8px}
-  .cd div{width:70%}
-  #page{padding:60px 12px 40px}
-  .papier{max-width:100%;padding:100px 20px 60px;text-align:center;rotate:0}
-  .timbre{width:70px;height:84px;right:12px;top:16px}
-  .cachet{width:70px;height:70px;right:auto;left:12px;top:20px}
-  #jeu{padding:50px 14px 40px}
+  body{font-size:1.05rem}
+  main{max-width:100%;padding:0 14px 140px}
+  section{min-height:82svh;padding:44px 14px;gap:20px}
+  h1{font-size:clamp(3rem,24vw,6rem)}
+  h2{font-size:clamp(1.6rem,12vw,2.2rem)}
+  .an{font-size:clamp(3.2rem,26vw,5.5rem)}
+  .verre{padding:18px 14px;border-radius:26px}
+  .cd div{width:72%;padding:16px 0}
+  #page{padding:50px 12px 40px}
+  .papier{max-width:100%;padding:110px 22px 60px;text-align:center;rotate:0}
+  .timbre{width:68px;height:82px;right:10px;top:14px}
+  .cachet{width:72px;height:72px;right:auto;left:10px;top:18px}
+  #jeu{padding:45px 12px 40px}
   #jeu .verre{max-width:100%}
-  #lt{font-size:4rem}
-  .env{width:min(280px,90vw);height:180px}
-  #rideau .scene{padding:20px 12px}
-  #rideau h1{font-size:clamp(3rem,20vw,5rem)}
-  canvas{width:100vw;height:100vh}
+  #lt{font-size:3.6rem}
+  .env{width:min(270px,88vw);height:170px}
+  #rideau .scene{padding:16px 10px}
+  #rideau h1{font-size:clamp(2.8rem,22vw,5rem)}
+  canvas#d{width:100vw;height:100vh}
+}
+
+/* ---------- Coeurs flottants CSS ---------- */
+.coeur-flottant{
+  position:fixed;z-index:3;color:#ff6b9d;
+  font-size:1.4rem;opacity:0;pointer-events:none;
+  animation:monte 4s ease-out forwards;
+}
+@keyframes monte{
+  0%{transform:translateY(0) scale(0);opacity:0}
+  20%{transform:translateY(-20px) scale(1);opacity:1}
+  80%{transform:translateY(-180px) scale(1);opacity:.9}
+  100%{transform:translateY(-260px) scale(.7);opacity:0}
 }
 </style>
 </head>
 <body>
-<audio id="bg-music" src="background-music.mp3" loop muted></audio>
-<audio id="tic-tac"></audio>
+
+<!-- Canvas 3D immersif en arrière-plan -->
 <canvas id="d"></canvas>
-<div class="haze"></div>
 
 <!-- Rideau d'ouverture -->
 <div id="rideau" aria-hidden="true">
@@ -96,172 +236,326 @@ ul{list-style:none;width:100%;display:grid;gap:14px}li.verre{padding:16px;border
     <h1 class="an">2027</h1>
     <div class="cd"><div id="hh">00</div><div id="mm">00</div><div id="ss">00</div></div>
     <div id="m2">Minuit dans 00 h 00 min</div>
-    <button id="date" class="verre">Ouvrir l'enveloppe</button>
-    <button id="quizCurtain">Lire la lettre</button>
+    <button id="date">Ouvrir l'enveloppe</button>
+    <button id="quizCurtain">Lire notre lettre</button>
   </div>
   <div class="spot"></div>
 </div>
 
 <main>
-  <section id="accueil">
+
+  <!-- Section d'accueil -->
+  <section id="accueil" class="vu">
     <h1>Pour toi</h1>
-    <h2>Une lettre pour 2027</h2>
-    <p>Réponds aux défis pour ouvrir ton message.</p>
+    <h2>Une année avec toi</h2>
+    <p style="color:#ffb7ce;font:1.1rem 'Dancing Script',cursive;">Ouvre l'enveloppe pour découvrir nos souvenirs et nos vœux pour 2027.</p>
   </section>
 
-  <section id="lettre">
-    <div id="lt">A</div>
-    <div id="msg"></div>
-    <div class="verre" id="f">
-      <span id="q1"></span><input id="i1">
-      <span id="q2"></span><input id="i2">
-      <span id="q3"></span><input id="i3">
-      <span id="q4"></span><input id="i4">
+  <!-- Section coeurs 3D -->
+  <section id="coeurs" class="vu">
+    <h2>Nos cœurs</h2>
+    <div class="verre" style="max-width:460px">
+      <div id="lt">♥</div>
+      <p style="color:#ffb7ce;margin-top:16px;line-height:1.7">Chaque battement de mon cœur te dit combien je t'aime.</p>
     </div>
-    <button id="go">Je commence</button>
-    <button id="passer">Passer</button>
-    <div id="barre"><div id="sec" style="width:100%"></div></div>
   </section>
 
+  <!-- Section lettre -->
   <section id="page">
     <button id="x">Fermer</button>
     <article class="papier">
       <div class="timbre"></div>
       <div class="cachet">2027</div>
       <p class="sc">Mon amour,</p>
-      <p>Cette année, je t'écris depuis le silence d'un hiver qui attend le printemps. Chaque mot ici est choisi pour toi, comme on choisit une fleur au petit matin.</p>
-      <p>Tu es ma lumière dans le brouillard, mon refrain quand le monde se tait. J'espère que 2027 nous sera douce, tendre, et pleine de ces petits riens qui veulent tout dire.</p>
-      <p class="sc">Pour toujours,</p>
+      <p>Cette année qui s'ouvre est à nous. Je t'écris ces mots depuis le fond de mon cœur, pour te dire combien tu illumines chacun de mes jours.</p>
+      <p>Tu es ma douceur, mon éclat, ma raison de sourire au réveil. Chaque instant avec toi est un cadeau, chaque regard un refuge.</p>
+      <p>Pour 2027, je te souhaite tout l'amour du monde, la tendresse, des rires qui résonnent, et mille aventures à nos côtés.</p>
+      <p class="sc">Je t'aime, pour toujours.</p>
     </article>
   </section>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random;
-/* ===== CONFIG IA (clé fournie - ⚠️ exposée côté client) ===== */
-const OPENAI_KEY="xpl_2fcd04160d9353101c4e77d65c4180250798e2f7";
-const OPENAI_URL="https://api.openai.com/v1/chat/completions";
-let decompteMinuit=null;let minuitPasse=false;
 /* ===== AUDIO ===== */
-const bgMusic=document.getElementById('bg-music');
-const ticAudio=document.getElementById('tic-tac');
-let audioDemarre=false;
-function demarrerAudio(){if(audioDemarre)return;audioDemarre=true;bgMusic.muted=false;bgMusic.play().catch(()=>{});}
-function ticTac(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC();const o=ctx.createOscillator();const g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(800,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(100,ctx.currentTime+0.05);g.gain.setValueAtTime(0.03,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.05);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.05);}catch(e){}}
-/* ===== VÉRIFICATION IA ===== */
-async function verifierReponseIA(reponses,lettre){
-  try{
-    const prompt="Tu es un correcteur bienveillant. Vérifie si ces réponses respectent les règles : chaque réponse doit commencer par la lettre '"+lettre+"', faire au moins 3 caractères, ne contenir aucun mot négatif, et la dernière réponse (vœu) doit faire au moins 2 mots. Réponses : "+JSON.stringify(reponses)+". Réponds uniquement par 'OK' si tout est bon, sinon explique brièvement en français ce qui ne va pas.";
-    const res=await fetch(OPENAI_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+OPENAI_KEY},body:JSON.stringify({model:'gpt-3.5-turbo',messages:[{role:'user',content:prompt}],max_tokens:150,temperature:0.3})});
-    const data=await res.json();
-    return data.choices&&data.choices[0]?data.choices[0].message.content.trim():'OK';
-  }catch(e){return 'Erreur IA : '+e.message;}
+const bgMusic=document.createElement('audio');
+bgMusic.src='background-music.mp3';
+bgMusic.loop=true;
+bgMusic.muted=true;
+document.body.appendChild(bgMusic);
+
+const ticAudio=document.createElement('audio');
+document.body.appendChild(ticAudio);
+
+let audioStarted=false;
+function startAudio(){
+  if(audioStarted)return;
+  audioStarted=true;
+  bgMusic.muted=false;
+  bgMusic.play().catch(()=>{});
 }
+function playTic(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    const ctx=new AC();
+    const o=ctx.createOscillator();
+    const g=ctx.createGain();
+    o.type='triangle';
+    o.frequency.setValueAtTime(900,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(150,ctx.currentTime+0.06);
+    g.gain.setValueAtTime(0.04,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.06);
+    o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+0.06);
+  }catch(e){}
+}
+
+/* ===== THREE.JS IMMERSIF ===== */
+let scene,camera,renderer,particles,hearts,letters;
+const heartsGroup=new THREE.Group();
+const particlesGroup=new THREE.Group();
+const lettersGroup=new THREE.Group();
+
+function init3D(){
+  const canvas=document.getElementById('d');
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,0.1,2000);
+  camera.position.set(0,0,120);
+
+  // Lumières
+  const amb=new THREE.AmbientLight(0xffffff,0.4);
+  scene.add(amb);
+  const dir=new THREE.DirectionalLight(0xff8fa3,0.8);
+  dir.position.set(-50,50,50);
+  scene.add(dir);
+  const dir2=new THREE.DirectionalLight(0xd81b60,0.5);
+  dir2.position.set(50,-20,30);
+  scene.add(dir2);
+
+  // Particules étoiles
+  const pGeo=new THREE.BufferGeometry();
+  const pPos=[],pCol=[];
+  for(let i=0;i<2500;i++){
+    pPos.push((Math.random()-0.5)*400,(Math.random()-0.5)*400,(Math.random()-0.5)*400);
+    pCol.push(1,0.7+Math.random()*0.3,0.8+Math.random()*0.2);
+  }
+  pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pPos,3));
+  pGeo.setAttribute('color',new THREE.Float32BufferAttribute(pCol,3));
+  const pMat=new THREE.PointsMaterial({size:1.2,vertexColors:true,transparent:true,opacity:.6,sizeAttenuation:true});
+  particles=new THREE.Points(pGeo,pMat);
+  scene.add(particles);
+
+  // Cœurs 3D flottants
+  const hShape=new THREE.Shape();
+  hShape.moveTo(0,0);
+  hShape.bezierCurveTo(0,-1.2,-1.4,-1.2,-1.4,0);
+  hShape.bezierCurveTo(-1.4,1.2,0,1.6,0,2.2);
+  hShape.bezierCurveTo(0,1.6,1.4,1.2,1.4,0);
+  hShape.bezierCurveTo(1.4,-1.2,0,-1.2,0,0);
+  const hGeo=new THREE.ExtrudeGeometry(hShape,{depth:0.3,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.05,bevelSegments:6});
+  hGeo.center();
+  const hMat=new THREE.MeshPhysicalMaterial({color:0xff6b9d,metalness:0.1,roughness:0.3,clearcoat:0.8,transparent:true,opacity:0.85});
+
+  hearts=[];
+  for(let i=0;i<22;i++){
+    const heart=new THREE.Mesh(hGeo,hMat.clone());
+    heart.scale.setScalar(0.4+Math.random()*0.6);
+    heart.position.set((Math.random()-0.5)*180,(Math.random()-0.5)*160,(Math.random()-0.5)*100);
+    heart.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,0);
+    heartsGroup.add(heart);
+    hearts.push({mesh:heart,v:0.02+Math.random()*0.04,ay:Math.random()*6.28,ax:Math.random()*6.28,offset:Math.random()*100});
+  }
+  scene.add(heartsGroup);
+
+  // Lettres flottantes "LOVE"
+  const loader=new THREE.FontLoader();
+  loader.load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/fonts/helvetiker_bold.typeface.json',(font)=>{
+    const txtGeo=new THREE.TextGeometry('LOVE',{
+      font,size:6,height:1,curveSegments:12
+    });
+    txtGeo.center();
+    const txtMat=new THREE.MeshPhysicalMaterial({color:0xffd700,metalness:0.4,roughness:0.2,emissive:0xffaa00,emissiveIntensity:0.5});
+    const txt=new THREE.Mesh(txtGeo,txtMat);
+    txt.position.set(0,10,-20);
+    scene.add(txt);
+    lettersGroup.add(txt);
+  });
+
+  // Anneaux rotatifs
+  const torusGeo=new THREE.TorusGeometry(18,1.2,16,100);
+  const torusMat=new THREE.MeshPhysicalMaterial({color:0xffd700,metalness:1,roughness:0.1,emissive:0xaa3300,emissiveIntensity:0.3});
+  const torus=new THREE.Mesh(torusGeo,torusMat);
+  torus.position.set(0,-30,0);
+  torus.rotation.x=Math.PI/2;
+  scene.add(torus);
+  window.__torus=torus;
+
+  window.__heartsGroup=heartsGroup;
+  window.__particles=particles;
+  window.__hearts=hearts;
+}
+
+function animate3D(){
+  requestAnimationFrame(animate3D);
+  const time=Date.now()*0.001;
+
+  // Particules qui bougent
+  if(particles){
+    particles.rotation.y=time*0.08;
+    particles.rotation.x=Math.sin(time*0.2)*0.1;
+    const pos=particles.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      pos.setZ(i,Math.sin(time+i*0.5)*15);
+    }
+    pos.needsUpdate=true;
+  }
+
+  // Cœurs qui flottent
+  if(hearts){
+    hearts.forEach(h=>{
+      h.mesh.position.y+=Math.sin(time*h.v+h.offset)*0.04;
+      h.mesh.position.x+=Math.cos(time*h.v*0.7+h.offset)*0.03;
+      h.mesh.rotation.y=h.ay+time*0.2;
+      h.mesh.rotation.x=h.ax+time*0.15;
+      h.mesh.scale.setScalar(0.8+Math.sin(time+h.offset)*0.15);
+    });
+    heartsGroup.rotation.y=time*0.1;
+  }
+
+  if(lettersGroup.children.length>0){
+    lettersGroup.rotation.y=time*0.15;
+    lettersGroup.rotation.x=Math.sin(time*0.5)*0.3;
+  }
+
+  if(window.__torus){
+    window.__torus.rotation.z=time*0.5;
+    window.__torus.rotation.x=time*0.3;
+    window.__torus.material.emissiveIntensity=0.3+Math.sin(time*2)*0.2;
+  }
+
+  renderer.render(scene,camera);
+}
+
+window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
 
 /* ===== LOGIQUE PAGE ===== */
-const env=$('.env'),page=$('#page');let pousse=false,vue='';
-function voir(v){vue=v;const o=v==='lettre',j=v==='jeu';page.classList.toggle('on',o);$('#jeu').classList.toggle('on',j);document.body.style.overflow=v?'hidden':'';if(!j)stop();if(o){page.scrollTop=0;setTimeout(()=>$('#x').focus(),700)}else if(j)preparer();else env.classList.remove('ouvre')}
-function fermer(){voir('');if(pousse){pousse=false;history.back()}}
-const DEFIS=[['Un mot positif','Un lieu qui fait rêver','Une qualité à cultiver','Un vœu pour 2027'],['Un mot tout doux','Une ville à découvrir','Une force personnelle','Une phrase qui donne le sourire'],['Une joie simple','Une destination de rêve','Une habitude à créer','Un souhait pour toi']],NON=/(^| |')(peur|haine|mort|malheur|pleurs?|douleur|triste(sse)?|rupture|colere|mensonge|solitude|mal|trahison|regrets?)( |$)/;
-let chrono,lettre;const champs=[...document.querySelectorAll('#f input')],net=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function stop(){clearInterval(chrono)}
-function preparer(){stop();const n=Date.now()/6e5|0;lettre='BPSLMADCRE'[n%10];$('#lt').textContent=lettre;document.querySelectorAll('#f span').forEach((e,i)=>e.textContent=DEFIS[n%3][i]+(i===3?' (2 mots ou plus)':''));champs.forEach(c=>{c.value='';c.disabled=false});$('#f').hidden=true;$('#go').hidden=false;$('#go').textContent='Je commence';$('#msg').textContent=''}
-function lire(){voir('lettre')}
-$('#go').onclick=()=>{preparer();$('#go').hidden=true;$('#f').hidden=false;champs[0].focus();const fin30=Date.now()+30000;const pas=()=>{const r=Math.max(0,fin30-Date.now());$('#sec').textContent=Math.ceil(r/1000)+' s';$('#barre').style.width=r/300+'%';if(!r){stop();champs.forEach(c=>c.disabled=true);$('#msg').textContent='Presque ! Respire et réessaie.';$('#go').textContent='Réessayer';$('#go').hidden=false}};pas();chrono=setInterval(pas,100)};
-champs.slice(0,2).forEach((c,i)=>c.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();champs[i+1].focus()}});
-$('#f').onsubmit=async e=>{e.preventDefault();if(champs[0].disabled)return;const v=champs.map(c=>net(c.value));
-if(v.some(t=>NON.test(t)))return $('#msg').textContent='Seulement du positif ce soir.';
-if(v.some(t=>t.length<3||t[0]!==lettre.toLowerCase())||v[3].split(/\s+/).length<2)return $('#msg').textContent='Chaque réponse commence par '+lettre+', et le vœu final a au moins 2 mots.';
-stop();champs.forEach(c=>c.disabled=true);$('#msg').textContent='Vérification avec l’IA en temps réel…';
-const verdict=await verifierReponseIA(v,lettre);
-if(verdict==='OK'){$('#msg').textContent='Bravo ! Ta lettre s’ouvre…';setTimeout(()=>{if(vue==='jeu')lire()},1500);}else{$('#msg').textContent=verdict;champs.forEach(c=>c.disabled=false);}};
-$('#passer').onclick=lire;$('#quizCurtain').onclick=()=>{voir('jeu');try{history.pushState(1,'');pousse=true}catch(e){}};
-env.onclick=()=>{demarrerAudio();env.classList.add('ouvre');setTimeout(()=>{voir('jeu');try{history.pushState(1,'');pousse=true}catch(e){}},1600)};
-$('#x').onclick=fermer;
-addEventListener('keydown',e=>e.key==='Escape'&&vue&&fermer());
-$('#y').onclick=$('#x').onclick;
-addEventListener('popstate',()=>{pousse=false;voir('')});
+const rideau=document.getElementById('rideau');
+const page=document.getElementById('page');
+const btnDate=document.getElementById('date');
+const btnQuiz=document.getElementById('quizCurtain');
+let minuitPasse=false;
+let decompteMinuit=30;
+let feux=0;
 
-/* ===== MINUIT / DÉCOMPTE 30S ===== */
-const fin=new Date(2027,0,1).getTime();let feux=0;document.documentElement.style.overflow='hidden';
-function ouvrir(){const r=$('#rideau');if(r.dataset.o)return;r.dataset.o=1;setTimeout(()=>{r.classList.add('ouvert');document.documentElement.style.overflow=''},1400)}
-let taps=0;$('#date').onclick=()=>{if(++taps>=5){demarrerAudio();ouvrir()}};
-function tic(){const r=Math.max(0,fin-Date.now())/1000|0;
-if(r>0){[['#hh',r/3600],['#mm',r/60%60],['#ss',r%60]].forEach(([i,v])=>$(i).textContent=String(v|0).padStart(2,'0'));$('#m2').textContent='Minuit dans '+$('#hh').textContent+' h '+$('#mm').textContent+' min';ticTac();}
-else{if(!minuitPasse){minuitPasse=true;decompteMinuit=30;}
-if(decompteMinuit>0){$('#m2').textContent='Ouverture dans '+decompteMinuit+' s';$('#titre').textContent='Bonne année Wise';ticTac();decompteMinuit--;}
-else{$('#m2').textContent='Ouverture…';ouvrir();if(!page.classList.contains('on')&&feux++<14)eclat(innerWidth/2,innerHeight*.5);}}}
-demarrerAudio();tic();setInterval(tic,1000);
+// Coeurs CSS qui montent
+function spawnHeart(){
+  const h=document.createElement('div');
+  h.className='coeur-flottant';
+  h.textContent=['♥','💖','💕','💗','💓','💘'][Math.floor(Math.random()*6)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.bottom='-40px';
+  h.style.fontSize=(1+Math.random()*2)+'rem';
+  h.style.animationDelay=Math.random()*0.5+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4200);
+}
+setInterval(spawnHeart,700);
 
-/* ===== PARTICULES / ÉCLATS ===== */
-const c=$('#p'),x=c.getContext('2d');let W,H,fx=[],amb=[];
-function taille(){W=c.width=innerWidth;H=c.height=innerHeight;amb=Array.from({length:innerWidth<700?36:80},(_,i)=>({x:R()*W,y:R()*H,r:R()*3+1,v:R()*.6+.2,t:(i%2)*2,p:R()*7}))}
-function eclat(a,b){if(calme)return;const h=[345,330,5][R()*3|0];for(let i=0;i<70;i++){const g=R()*7,v=R()*5+1;fx.push({x:a,y:b,dx:Math.cos(g)*v,dy:Math.sin(g)*v,l:1,h})}}
-function dessin(n){x.clearRect(0,0,W,H);
-for(const s of amb){x.globalAlpha=.2+.6*Math.abs(Math.sin(n/700+s.p));x.fillStyle=x.strokeStyle=['#fff','#e11d48','#fff'][s.t];x.beginPath();
-if(s.t===1){x.arc(s.x,s.y,s.r*1.8,0,7);x.stroke()}else if(s.t===2){const r=s.r*3;x.moveTo(s.x,s.y-r);x.quadraticCurveTo(s.x,s.y,s.x+r,s.y);x.quadraticCurveTo(s.x,s.y,s.x,s.y+r);x.quadraticCurveTo(s.x,s.y,s.x-r,s.y);x.quadraticCurveTo(s.x,s.y,s.x,s.y-r);x.fill()}else{x.arc(s.x,s.y,s.r,0,7);x.fill()}
-if(!calme){s.y-=s.v;s.x+=Math.sin(n/900+s.p)*.3;if(s.y<-10)s.y=H+10}}
-for(const f of fx){f.x+=f.dx;f.y+=f.dy;f.dy+=.04;f.dx*=.98;f.l-=.012;x.globalAlpha=Math.max(f.l,0);x.fillStyle=`hsl(${f.h} 85% 55%)`;x.beginPath();x.arc(f.x,f.y,2.2,0,7);x.fill()}
-fx=fx.filter(f=>f.l>0);if(!calme)requestAnimationFrame(dessin)}
-taille();addEventListener('resize',taille);requestAnimationFrame(dessin);
-
-/* ===== 3D THREE.JS - PLUS D'ÉLÉMENTS (coeurs, lettres, anneaux) ===== */
-try{
-const T=THREE,cv=$('#d'),ren=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.outputEncoding=T.sRGBEncoding;cv.style.zIndex=2;
-const sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-2000,2000);
-sc.add(new T.HemisphereLight(0xffffff,0xd9577a,.5));
-const l=new T.DirectionalLight(0xffffff,.8);l.position.set(-1,1.4,2);sc.add(l);
-
-const k=document.createElement('canvas');k.width=512;k.height=256;const g=k.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#fff');gr.addColorStop(.5,'#f9bcd0');gr.addColorStop(1,'#a80f38');g.fillStyle=gr;g.fillRect(0,0,512,256);g.fillStyle='#fff';[[40,30,90,60],[260,50,40,90],[400,20,70,40]].forEach(a=>g.fillRect(...a));
-const tx=new T.CanvasTexture(k);tx.mapping=T.EquirectangularReflectionMapping;tx.encoding=T.sRGBEncoding;sc.environment=new T.PMREMGenerator(ren).fromEquirectangular(tx).texture;
-
-const M=(c,o)=>new T.MeshPhysicalMaterial(Object.assign({color:new T.Color(c).convertSRGBToLinear(),roughness:.3,metalness:.05,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.7},o));
-const rouge=M('#ee2546'),rose=M('#ff8fb0'),blanc=M('#fff2f4'),or=M('#f4ac32',{metalness:1,roughness:.2}),argent=M('#dfe3ea',{metalness:1,roughness:.22}),diam=M('#93a8ff',{metalness:.6,roughness:.05,flatShading:true}),verre=M('#ffe3ea',{transparent:true,opacity:.7,side:T.DoubleSide});
-
-const h=new T.Shape();h.moveTo(0,-1);h.bezierCurveTo(-1.6,.1,-1,1.3,0,.55);h.bezierCurveTo(1,1.3,1.6,.1,0,-1);
-const puff=new T.ExtrudeGeometry(h,{depth:.1,bevelEnabled:true,bevelSize:.2,bevelThickness:.42,bevelSegments:12,curveSegments:32});puff.center();
-const S=new T.SphereGeometry(1,24,18),tor=(r,t,a=6.2832)=>new T.TorusGeometry(r,t,16,48,a),cyl=(a,b,h,n=32)=>new T.CylinderGeometry(a,b,h,n),box=(a,b,c)=>new T.BoxGeometry(a,b,c);
-const m=(g,c,x=0,y=0,z=0,s=1)=>{const o=new T.Mesh(g,c);o.position.set(x,y,z);o.scale.setScalar(s);return o},G=(...a)=>new T.Group().add(...a);
-
-const F={
-coeur:()=>G(m(puff,rouge)),
-bague:()=>G(m(tor(.75,.17),or,0,-.4),m(cyl(.3,.55,.22,8),diam,0,.72),m(cyl(.55,0,.5,8),diam,0,.36)),
-cadenas:()=>G(m(puff,rouge,0,-.3),m(tor(.5,.14,3.1416),argent,0,.8),m(cyl(.14,.14,.6),argent,-.5,.55),m(cyl(.14,.14,.6),argent,.5,.55),m(S,blanc,0,-.2,.55,.16)),
-coupes:()=>{const v=new T.LatheGeometry([[0,-1.1],[.4,-1.08],[.07,-1],[.06,-.2],[.22,0],[.36,.4],[.33,.95]].map(a=>new T.Vector2(...a)),28);return G(...[-1,1].map(d=>{const c=G(m(v,verre),m(cyl(.3,.14,.45),rouge,0,.3));c.position.x=d*.55;c.rotation.z=d*.28;return c}))},
-ballon:()=>G(m(puff,rouge,0,.35),m(box(.45,.35,.45),or,0,-1.2),m(cyl(.025,.025,.8),blanc,-.18,-.75),m(cyl(.025,.025,.8),blanc,.18,-.75)),
-aile:()=>{const a=m(tor(.42,.08),or,0,1.05);a.rotation.x=1.25;const q=G(m(puff,rouge,0,0,0,.75),a);[-1,1].forEach(d=>[0,1,2].forEach(i=>{const f=m(S,blanc,d*(.9+i*.17),.3-i*.27,-.3);f.scale.set(.55-i*.08,.19,.15);f.rotation.z=d*.35;q.add(f)}));return q},
-smiley:()=>{const d=m(cyl(1.15,1.15,.3,48),rose),b=m(tor(.55,.09,3.1416),rouge,0,-.15,.28);d.rotation.x=1.5708;b.rotation.z=3.1416;return G(d,b,m(puff,rouge,-.42,.35,.25,.27),m(puff,rouge,.42,.35,.25,.27))},
-lettre:()=>{const t=new T.Shape();t.moveTo(-1.1,.72);t.lineTo(1.1,.72);t.lineTo(0,-.15);return G(m(box(2.2,1.45,.3),rose),m(new T.ExtrudeGeometry(t,{depth:.06,bevelEnabled:false}),blanc,0,0,.16),m(puff,rouge,0,0,.35,.3))},
-duo:()=>G(m(puff,rouge,-.35,.15,0,.8),m(puff,rose,.55,-.3,.6,.6)),
-disco:()=>{const q=new T.SphereGeometry(1.1,22,14).toNonIndexed();q.computeVertexNormals();return G(m(q,M('#ffd0dc',{metalness:1,roughness:.06,flatShading:true,clearcoat:0})))},
-anneau:()=>G(m(tor(1.3,.18,6.2832),or,0,0,0),m(tor(1.0,.12,6.2832),argent,0,0,0))
-};
-
-// Plus d'objets : plusieurs cœurs, lettres, anneaux flottants
-const types=['coeur','lettre','bague','anneau','disco','smiley'];
-const objs=[];
-for(let i=0;i<14;i++){
-  const typ=types[i%types.length];
-  const o=F[typ]();
-  sc.add(o);
-  objs.push({obj:o,v:R()*.02+.01,ay:R()*6.28,ax:R()*6.28});
+function ouvrirRideau(){
+  if(rideau.dataset.o)return;
+  rideau.dataset.o=1;
+  startAudio();
+  setTimeout(()=>{
+    rideau.classList.add('ouvert');
+    document.documentElement.style.overflow='';
+  },1400);
 }
 
-let W3,H3;const rs=()=>{W3=cv.clientWidth;H3=cv.clientHeight;ren.setSize(W3,H3,false);Object.assign(cam,{left:-W3/2,right:W3/2,top:H3/2,bottom:-H3/2});cam.updateProjectionMatrix()};rs();addEventListener('resize',rs);
+// Minuit
+const fin=new Date(2027,0,1).getTime();
+function tic(){
+  const r=Math.max(0,fin-Date.now())/1000|0;
+  if(r>0){
+    [['#hh',r/3600],['#mm',r/60%60],['#ss',r%60]].forEach(([sel,v])=>{
+      const el=document.querySelector(sel);if(el)el.textContent=String(v|0).padStart(2,'0');
+    });
+    document.getElementById('m2').textContent='Minuit dans '+document.getElementById('hh').textContent+' h '+document.getElementById('mm').textContent+' min';
+    playTic();
+  }else{
+    if(!minuitPasse){
+      minuitPasse=true;decompteMinuit=30;
+      document.getElementById('m2').textContent='Bonne année 2027 mon amour ❤️';
+      ouvrirRideau();
+    }
+    if(decompteMinuit>0){
+      document.getElementById('m2').textContent='Ouverture dans '+decompteMinuit+' s';
+      playTic();
+      decompteMinuit--;
+    }else{
+      document.getElementById('m2').textContent='Ouverture…';
+      ouvrirRideau();
+      if(!page.classList.contains('on')&&feux++<14)createBurst(window.innerWidth/2,window.innerHeight*0.4);
+    }
+  }
+}
+tic();
+setInterval(tic,1000);
 
-(function an(n=0){
-requestAnimationFrame(an);if(vue)return;const t=calme?0:n/1000;
-objs.forEach((o,i)=>{
-const r=Math.sin(t*o.v+i)*2;
-o.obj.position.set(Math.sin(t*0.5+i)*2.5+r*1.5,Math.cos(t*0.4+i)*2,Math.sin(t*0.3+i)*3);
-o.obj.rotation.set(o.ay+t*0.2,o.ax+t*0.15,Math.sin(t+i)*.1);
-o.obj.scale.setScalar(.8+Math.sin(t*0.7+i)*.2);
-o.obj.visible=true;
-});
-ren.render(sc,cam);
-})();
-}catch(e){console.warn('3D indisponible',e)}
+// Clics
+btnDate.onclick=()=>{if(++window._taps>=5)ouvrirRideau();};
+window._taps=0;
+btnQuiz.onclick=()=>{
+  startAudio();
+  page.classList.add('on');
+};
+
+document.getElementById('x').onclick=()=>{page.classList.remove('on');};
+
+// Explosions de coeurs canvas 2D
+const c=document.createElement('canvas');
+c.style.position='fixed';c.style.inset='0';c.style.pointerEvents='none';c.style.zIndex='25';
+document.body.appendChild(c);
+const ctx=c.getContext('2d');
+function resize2(){c.width=innerWidth;c.height=innerHeight;}
+resize2();window.addEventListener('resize',resize2);
+const bursts=[];
+function createBurst(x,y){
+  const col=[0xff6b9d,0xffd700,0xff8fa3,0xffb7ce];
+  for(let i=0;i<40;i++){
+    const a=Math.random()*Math.PI*2,s=2+Math.random()*6;
+    bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col:col[Math.floor(Math.random()*col.length)],sz:2+Math.random()*4});
+  }
+}
+function draw2(){
+  ctx.clearRect(0,0,c.width,c.height);
+  for(let i=bursts.length-1;i>=0;i--){
+    const b=bursts[i];
+    b.x+=b.vx;b.y+=b.vy;b.vy+=0.12;b.life-=0.015;
+    ctx.globalAlpha=Math.max(0,b.life);
+    ctx.fillStyle=b.col;
+    ctx.beginPath();ctx.arc(b.x,b.y,b.sz,0,Math.PI*2);ctx.fill();
+    if(b.life<=0)bursts.splice(i,1);
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(draw2);
+}
+draw2();
+
+// Initialiser 3D
+init3D();
+animate3D();
+startAudio();
 </script>
 </body>
 </html>
